@@ -8,7 +8,8 @@ version = "0.1.0"
 description = "Privacy-conscious AI assistants for everyday routines"
 readme = "README.md"
 requires-python = ">=3.11"
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Mounish Kosanam" }]
 dependencies = [
   "anthropic>=0.49.0,<1.0.0",
