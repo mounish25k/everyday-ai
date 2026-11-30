@@ -38,8 +38,8 @@ The first endpoint accepts household size, planning period, dietary preferences,
 
 1. Clone the repository.
    ```bash
-   git clone https://github.com/mounish25k/hai-world.git
-   cd hai-world
+   git clone https://github.com/mounish25k/everyday-ai.git
+   cd everyday-ai
    ```
 
 2. Create and activate a virtual environment.
@@ -57,7 +57,7 @@ The first endpoint accepts household size, planning period, dietary preferences,
    pip install -e ".[dev]"
    ```
 
-4. Configure the Anthropic API. Copy `.env.example` to `.env`, then set the values in your shell or development environment. The application reads environment variables directly; it does not automatically load a `.env` file.
+4. Configure the Anthropic API by setting the required environment variables in your shell or development environment. `.env.example` is a reference only; the application does not automatically load a `.env` file. Never commit API keys.
    ```bash
    # macOS/Linux
    export ANTHROPIC_API_KEY="your-api-key"
