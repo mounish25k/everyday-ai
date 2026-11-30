@@ -16,7 +16,6 @@ async def generate_grocery_plan(request: GroceryPlanRequest) -> tuple[str, str]:
             "Set ANTHROPIC_API_KEY and ANTHROPIC_MODEL before requesting a plan."
         )
 
-    client = AsyncAnthropic(api_key=api_key)
     budget = (
         f"{request.budget} {request.currency}"
         if request.budget is not None
@@ -47,15 +46,16 @@ async def generate_grocery_plan(request: GroceryPlanRequest) -> tuple[str, str]:
         "Clearly state when information is estimated.",
     ]
 
-    response = await client.messages.create(
-        model=model,
-        max_tokens=1400,
-        system=(
-            "You are a careful household planning assistant. Be practical, transparent "
-            "about estimates, and never invent exact prices or medical nutrition advice."
-        ),
-        messages=[{"role": "user", "content": "\n".join(prompt_lines)}],
-    )
+    async with AsyncAnthropic(api_key=api_key) as client:
+        response = await client.messages.create(
+            model=model,
+            max_tokens=1400,
+            system=(
+                "You are a careful household planning assistant. Be practical, transparent "
+                "about estimates, and never invent exact prices or medical nutrition advice."
+            ),
+            messages=[{"role": "user", "content": "\n".join(prompt_lines)}],
+        )
 
     text_blocks = [
         block.text
