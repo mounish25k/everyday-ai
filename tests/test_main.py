@@ -49,3 +49,11 @@ def test_missing_ai_configuration_returns_service_unavailable(monkeypatch) -> No
     response = client.post("/api/grocery/suggest", json={"household_size": 1})
 
     assert response.status_code == 503
+
+
+def test_grocery_suggestion_rejects_invalid_currency_code() -> None:
+    response = client.post(
+        "/api/grocery/suggest",
+        json={"household_size": 1, "currency": "usd"},
+    )
+    assert response.status_code == 422
