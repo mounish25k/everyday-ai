@@ -12,7 +12,7 @@ class GroceryPlanRequest(BaseModel):
     ingredients_on_hand: list[str] = Field(default_factory=list, max_length=100)
     avoid: list[str] = Field(default_factory=list, max_length=50)
     budget: float | None = Field(default=None, gt=0)
-    currency: str = Field(default="USD", min_length=3, max_length=3)
+    currency: str = Field(default="USD", pattern=r"^[A-Z]{3}$")
 
 
 class GroceryPlanResponse(BaseModel):
