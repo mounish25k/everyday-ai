@@ -28,7 +28,7 @@ The application requires two environment variables:
 - `ANTHROPIC_API_KEY`: API key from the developer's Anthropic account.
 - `ANTHROPIC_MODEL`: A model identifier currently enabled for that account.
 
-Claude plan access and Claude Console API usage are separate products. This prototype requires a Console API key. As of November 2026, eligible Claude Ultra plans include up to $200 in monthly Claude Platform API credits, but the subscriber must link a Console organization to claim them. Check the current billing settings before relying on credits; usage beyond available credits may require purchased credits or be billed separately.
+Claude plan access and Anthropic Console API usage are separate products. This prototype requires an Anthropic Console API key and an API billing configuration. Check the current Anthropic Console pricing and account terms before making API calls; do not assume a Claude chat subscription includes API usage.
 
 ## Privacy boundaries
 
