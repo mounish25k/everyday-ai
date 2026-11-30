@@ -38,8 +38,8 @@ The first endpoint accepts household size, planning period, dietary preferences,
 
 1. Clone the repository.
    ```bash
-   git clone https://github.com/mounish25k/everyday-ai.git
-   cd everyday-ai
+   git clone https://github.com/mounish25k/hai-world.git
+   cd hai-world
    ```
 
 2. Create and activate a virtual environment.
