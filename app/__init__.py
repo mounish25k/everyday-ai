@@ -1,0 +1,1 @@
+"""EverydayAI application package."""
